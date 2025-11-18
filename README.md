@@ -1,166 +1,284 @@
-# Claude Code Review Skill
+# Claude Code Skills Collection
 
-A Claude Code skill that performs automated code reviews using external AI tools (OpenAI Codex CLI and/or Google Gemini CLI) to provide a second perspective on your code.
+A collection of Claude Code skills for automated code quality, security, and development workflow improvements. These skills use external AI tools and analysis to provide additional perspectives on your code.
 
-## Features
+## Available Skills
 
-- **Multi-tool support**: Uses Codex, Gemini, or both for comprehensive reviews
-- **Categorized feedback**: Issues sorted by severity (Critical, Important, Moderate, Minor)
-- **User approval workflow**: Recommendations presented for approval before implementation
-- **Multiple review types**: Comprehensive, security-focused, or performance-focused reviews
-- **Language detection**: Automatically identifies programming language from file extension
+| Skill | Description |
+|-------|-------------|
+| [code-review](#code-review) | Automated code review using external AI tools |
+| [test-generation](#test-generation) | Generate unit tests with comprehensive coverage |
+| [dependency-audit](#dependency-audit) | Scan dependencies for security vulnerabilities |
+| [documentation-generator](#documentation-generator) | Auto-generate docs from code |
+| [commit-message-generator](#commit-message-generator) | Create meaningful commit messages |
+| [refactoring-advisor](#refactoring-advisor) | Identify code smells and improvements |
+| [secret-scanner](#secret-scanner) | Detect hardcoded secrets and credentials |
+| [accessibility-audit](#accessibility-audit) | Check UI for accessibility compliance |
+| [migration-safety-check](#migration-safety-check) | Review database migrations for safety |
+| [performance-profiler](#performance-profiler) | Find performance bottlenecks |
+| [license-compliance](#license-compliance) | Check dependency license compatibility |
 
 ## Installation
 
-### Prerequisites
+### Installing Skills
 
-Install at least one of the review CLI tools:
+Copy the desired skills to your project or personal Claude directory:
 
-**OpenAI Codex CLI:**
-```bash
-npm install -g @openai/codex
-```
-
-**Google Gemini CLI:**
-```bash
-# See: https://github.com/google-gemini/gemini-cli
-```
-
-### Installing the Skill
-
-1. Copy the `.claude/skills/code-review` directory to your project:
-
+**For a specific project:**
 ```bash
 cp -r .claude/skills/code-review /path/to/your/project/.claude/skills/
 ```
 
-Or for personal use across all projects:
-
+**For personal use across all projects:**
 ```bash
-cp -r .claude/skills/code-review ~/.claude/skills/
+cp -r .claude/skills/* ~/.claude/skills/
 ```
 
-2. The skill will be automatically available in Claude Code.
+### Prerequisites
 
-## Usage
+Some skills require external tools. Install as needed:
 
-### Automatic Invocation
-
-Claude will automatically invoke this skill when appropriate based on the description. After writing or editing code, you can ask:
-
-- "Review the code I just wrote"
-- "Get a second opinion on this implementation"
-- "Run a security review on these files"
-
-### Manual Invocation
-
-You can also explicitly request a code review:
-
-```
-Please use the code-review skill to review auth.js
-```
-
-### Using the Scripts Directly
-
-The skill includes helper scripts you can use directly:
-
+**AI Review Tools (for code-review, test-generation, etc.):**
 ```bash
-# Review with Codex
-.claude/skills/code-review/scripts/review-with-codex.sh myfile.js comprehensive
+# OpenAI Codex CLI
+npm install -g @openai/codex
 
-# Review with Gemini
-.claude/skills/code-review/scripts/review-with-gemini.sh myfile.py security
-
-# Review with both
-.claude/skills/code-review/scripts/review-combined.sh myfile.ts performance
+# Google Gemini CLI
+# See: https://github.com/google-gemini/gemini-cli
 ```
 
-Review types:
-- `comprehensive` (default): Full review of all aspects
-- `security`: Focus on security vulnerabilities
-- `performance`: Focus on performance issues
+**Security Tools:**
+```bash
+# For secret-scanner
+brew install gitleaks  # or: pip install detect-secrets
 
-## Workflow
+# For dependency-audit
+pip install pip-audit  # Python
+cargo install cargo-audit  # Rust
+```
 
-1. **Code is written** - Claude creates or edits files
-2. **Review initiated** - Skill is invoked
-3. **External tools run** - Codex and/or Gemini analyze the code
-4. **Results organized** - Feedback categorized by severity
-5. **User reviews** - Recommendations presented for approval
-6. **Implementation** - Approved changes are made
+## Skill Details
+
+### code-review
+
+Automated code reviews using external AI tools (Codex/Gemini) for a second perspective.
+
+**Features:**
+- Multi-tool support (Codex, Gemini, or both)
+- Categorized feedback by severity
+- Multiple review types: comprehensive, security, performance
+
+**Usage:**
+```
+"Review the code I just wrote"
+"Run a security review on auth.js"
+```
+
+---
+
+### test-generation
+
+Generate unit tests for functions and classes with comprehensive test coverage.
+
+**Features:**
+- Auto-detect testing framework (Jest, pytest, etc.)
+- Include edge cases and error conditions
+- Generate mocks and fixtures
+
+**Usage:**
+```
+"Generate tests for src/utils/validator.js"
+"Create unit tests for the UserService class"
+```
+
+---
+
+### dependency-audit
+
+Scan project dependencies for known security vulnerabilities and CVEs.
+
+**Features:**
+- Support for npm, pip, cargo, bundler, etc.
+- Categorize by severity (critical/high/moderate/low)
+- Provide remediation steps
+
+**Usage:**
+```
+"Check my project for security vulnerabilities"
+"Audit dependencies and fix any issues"
+```
+
+---
+
+### documentation-generator
+
+Auto-generate documentation including JSDoc, docstrings, and API specs.
+
+**Features:**
+- Multiple formats (JSDoc, Google/NumPy docstrings, OpenAPI)
+- Generate README sections
+- Include usage examples
+
+**Usage:**
+```
+"Add documentation to the parseConfig function"
+"Generate API docs for the REST endpoints"
+```
+
+---
+
+### commit-message-generator
+
+Generate meaningful commit messages following conventional commits format.
+
+**Features:**
+- Analyze staged changes
+- Follow conventional commits (feat, fix, refactor, etc.)
+- Include scope and body
+
+**Usage:**
+```
+"Generate a commit message for my staged changes"
+"Help me write a commit message"
+```
+
+---
+
+### refactoring-advisor
+
+Identify code smells, anti-patterns, and suggest improvements.
+
+**Features:**
+- Calculate complexity metrics
+- Detect long methods, deep nesting, duplicate code
+- Suggest specific refactoring techniques
+
+**Usage:**
+```
+"Check this function for refactoring opportunities"
+"Analyze the payment module for code smells"
+```
+
+---
+
+### secret-scanner
+
+Detect hardcoded secrets, API keys, and credentials in your code.
+
+**Features:**
+- Pattern matching for common secret types
+- Entropy analysis for unknown patterns
+- Remediation guidance for secure storage
+
+**Usage:**
+```
+"Scan my staged changes for secrets"
+"Check the entire repo for hardcoded credentials"
+```
+
+---
+
+### accessibility-audit
+
+Check frontend code for WCAG compliance and accessibility issues.
+
+**Features:**
+- Validate ARIA usage
+- Check color contrast ratios
+- Verify keyboard navigation
+
+**Usage:**
+```
+"Check the LoginForm for accessibility issues"
+"Audit the checkout page for WCAG compliance"
+```
+
+---
+
+### migration-safety-check
+
+Review database migrations for safety issues before deployment.
+
+**Features:**
+- Detect destructive operations (DROP, TRUNCATE)
+- Check for missing indexes
+- Estimate lock times and downtime
+
+**Usage:**
+```
+"Check this migration for safety issues"
+"Will this migration cause downtime?"
+```
+
+---
+
+### performance-profiler
+
+Analyze code for performance bottlenecks and optimization opportunities.
+
+**Features:**
+- Detect N+1 queries
+- Identify algorithmic inefficiencies
+- Find memory leaks and unbounded caches
+
+**Usage:**
+```
+"Check this code for performance issues"
+"Why is this function slow?"
+```
+
+---
+
+### license-compliance
+
+Check dependency licenses for compatibility with your project.
+
+**Features:**
+- Scan all transitive dependencies
+- Flag copyleft licenses (GPL, AGPL)
+- Generate attribution reports
+
+**Usage:**
+```
+"Check if my dependencies are compatible with MIT"
+"Generate a license attribution file"
+```
 
 ## Configuration
 
-### Environment Variables
+Each skill supports configuration via environment variables. See individual SKILL.md files for details.
 
-- `CODE_REVIEW_TOOLS`: Which tools to use (`codex`, `gemini`, or `both`)
-- `CODE_REVIEW_SEVERITY`: Minimum severity to report
-- `CODE_REVIEW_AUTO_IMPLEMENT`: Auto-implement certain severities
-
-### Tool Configuration
-
-Each CLI tool has its own configuration:
-
-- **Codex**: Uses `OPENAI_API_KEY` environment variable
-- **Gemini**: Uses Google Cloud authentication
-
-## Example Output
-
-```markdown
-## Code Review Results
-
-### Files Reviewed
-- `src/auth/login.js`
-
-### Recommendations
-
-#### Critical Issues (Must Fix)
-1. **[Security] SQL Injection Vulnerability** (line 42)
-   - Issue: User input directly concatenated into SQL query
-   - Recommendation: Use parameterized queries
-   - Suggested by: Codex, Gemini
-
-#### Important Issues
-1. **[Performance] Synchronous File Read** (line 78)
-   - Issue: Using sync file operations in async context
-   - Recommendation: Use fs.promises.readFile
-   - Suggested by: Codex
-
-### Summary
-- Critical: 1
-- Important: 1
-- Moderate: 2
-- Minor: 3
-
-Would you like me to implement these recommendations?
+**Example (code-review):**
+```bash
+CODE_REVIEW_TOOLS="both"           # codex, gemini, or both
+CODE_REVIEW_SEVERITY="moderate"     # minimum severity to report
 ```
 
 ## Supported Languages
 
-The skill supports all major programming languages:
-
+The skills support all major programming languages:
 - JavaScript/TypeScript
 - Python
-- Ruby
 - Go
 - Rust
 - Java
-- C/C++
+- Ruby
 - PHP
+- C/C++
 - Swift
 - Kotlin
 - And more...
 
-## Limitations
-
-- External tools have their own rate limits and API quotas
-- Some proprietary code may not be suitable for external review
-- Review quality depends on the external tool's capabilities
-- Large files may need to be reviewed in chunks
-
 ## Contributing
 
 Contributions are welcome! Please feel free to submit issues and pull requests.
+
+### Adding a New Skill
+
+1. Create a directory in `.claude/skills/your-skill-name/`
+2. Add a `SKILL.md` with frontmatter (name, description)
+3. Include any helper scripts in `scripts/`
+4. Update this README with the new skill
 
 ## License
 
